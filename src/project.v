@@ -30,9 +30,12 @@ module tt_um_urish_simon (
   assign uio_out = {1'b0, segments};
   assign uio_oe  = 8'b0111_1111;
 
+  // 13 inverters + the enable AND2: ~163 MHz measured on ttgf0p3 silicon.
+  // /4096 gives ~40 kHz, so the game counts 40 ticks per ms on the internal
+  // clock and 50 on the external 50 kHz clock.
   ring_osc #(
       .CHAIN_LENGTH(13),
-      .DIVIDER_BITS(11)  // /2048 -> ~49.5 kHz from the ~101 MHz GF180 ring (SPICE 3.3V; confirm w/ PEX+silicon)
+      .DIVIDER_BITS(12)
   ) ring_osc (
       .en(clk_sel),
       .clk_out(clk_ring_osc),
@@ -42,7 +45,7 @@ module tt_um_urish_simon (
   simon simon1 (
       .clk   (clk_simon),
       .rst   (!rst_n),
-      .ticks_per_milli (6'd50),
+      .ticks_per_milli (clk_sel ? 6'd40 : 6'd50),
       .btn   (ui_in[3:0]),
       .led   (led),
       .segments(segments),

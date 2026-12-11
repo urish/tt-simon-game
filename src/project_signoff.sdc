@@ -1,8 +1,8 @@
 # Ring oscillator clock
-# Constrain at the fast end: GF180 SPICE gives ~136 MHz at the ff corner
-# (3.3 V, 27 C); 200 MHz adds headroom for voltage/temperature beyond that sweep.
+# Constrain at the fast end: ~163 MHz measured on ttgf0p3 silicon (3.3 V, room
+# temperature). 300 MHz covers the ff corner at -40 C / 3.6 V with headroom.
 set rosc_clock_name "clk_ring_osc"
-set rosc_freq_mhz 200
+set rosc_freq_mhz 300
 set rosc_clock_net [get_nets $rosc_clock_name]
 set rosc_pin [get_pins -of_objects $rosc_clock_net -filter "direction==output"]
 puts "\[INFO] Using ring oscillator clock $rosc_clock_name"
@@ -10,7 +10,7 @@ create_clock $rosc_pin -name $rosc_clock_name -period [expr 1000.0 / $rosc_freq_
 
 # Clock divider stages
 puts "\[INFO] Generating clock divider stages"
-set divider_stages 11
+set divider_stages 12
 set prev_stage_clk_pin $rosc_pin
 set divider_stages_clocks [list]
 for {set i 0} {$i < $divider_stages - 1} {incr i} {
