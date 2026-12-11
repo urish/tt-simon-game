@@ -45,7 +45,7 @@ module tt_um_urish_simon (
   simon simon1 (
       .clk   (clk_simon),
       .rst   (!rst_n),
-      .ticks_per_milli (clk_sel ? 6'd40 : 6'd50),
+      .ticks_per_milli (clk_sel ? 6'd35 : 6'd50),
       .btn   (ui_in[3:0]),
       .led   (led),
       .segments(segments),
